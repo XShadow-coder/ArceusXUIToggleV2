@@ -1,3 +1,39 @@
+local CoreGui = game:GetService("CoreGui")
+
+-- gethui() nel tuo caso restituisce:
+-- CoreGui.9rMgS4.mriOy9
+local targetParent = (gethui and gethui()) or CoreGui
+
+-- =========================================================
+-- REMOVE OLD TOGGLES
+-- =========================================================
+
+for _, obj in ipairs(targetParent:GetChildren()) do
+    if obj:IsA("ScreenGui") and obj.Name == "ArceusXVisibilityToggle" then
+        obj:Destroy()
+    end
+end
+
+-- =========================================================
+-- FIND ARCEUS X
+-- =========================================================
+
+local function findArceusX()
+
+    for _, obj in ipairs(targetParent:GetChildren()) do
+
+        if obj:IsA("ScreenGui") then
+
+            if obj.DisplayOrder == 1999999999 then
+                return obj
+            end
+
+        end
+    end
+
+    return nil
+end
+
 -- =========================================================
 -- ARCEUS X VISIBILITY TOGGLE
 -- PREMIUM UI | PC + MOBILE
